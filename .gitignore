@@ -1,0 +1,23 @@
+# Raw archives / evidence bundles
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Credential / hash material
+*password*
+*passwd*
+*hash*
+*credential*
+*creds*
+*cracked*
+
+# BloodHound/raw AD collection data
+*bloodhound*
+*.json
+
+# Temporary / OS files
+Thumbs.db
+.DS_Store
+*.tmp
+*.log
