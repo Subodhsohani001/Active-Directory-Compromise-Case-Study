@@ -1,23 +1,192 @@
-# Raw archives / evidence bundles
+# ============================================
+# Active Directory Compromise Case Study
+# Git Ignore Configuration
+# ============================================
+
+
+# ============================================
+# Sensitive raw AD evidence — DO NOT COMMIT
+# ============================================
+
+# Raw credential/hash artifacts
+**/administrator-hashes.txt
+**/cracked_hash.txt
+**/crack_Password.txt
+**/jerry-cracked.txt
+**/admin-p@wned.txt
+
+# Raw Kerberos ticket/hash material
+**/asrep.txt
+**/kerberoast.txt
+**/jerry.txt
+
+# Raw credential-containing scripts
+**/jerry-syncerps1-script.txt
+
+# Raw BloodHound collections
+**/*bloodhound*.zip
+
+
+# ============================================
+# Raw enumeration data
+# ============================================
+
+# Large/raw LDAP dumps
+**/ldap.txt
+**/sAMMAcc-ldap.txt
+**/withSidType.txt
+
+# Original raw command logs
+**/commands.txt
+
+# Original enumeration outputs should only be
+# published after manual review/sanitization
+**/realusers.txt
+**/enum4linux-ng.txt
+**/rustscan.txt
+
+
+# ============================================
+# Evidence archives — DO NOT COMMIT
+# ============================================
+
 *.zip
 *.tar
 *.tar.gz
+*.tgz
 *.7z
+*.rar
 
-# Credential / hash material
-*password*
-*passwd*
-*hash*
-*credential*
-*creds*
-*cracked*
+# Original evidence bundles
+**/operation-endgame-evidence*
+**/evidences-ss*
 
-# BloodHound/raw AD collection data
-*bloodhound*
-*.json
 
-# Temporary / OS files
+# ============================================
+# Credentials / secrets
+# ============================================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private keys / certificates
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Common secret files
+secrets.txt
+credentials.txt
+passwords.txt
+api_keys.txt
+apikeys.txt
+
+
+# ============================================
+# Python generated files
+# ============================================
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env/
+
+
+# ============================================
+# VS Code / IDE files
+# ============================================
+
+.vscode/
+.idea/
+
+*.code-workspace
+
+
+# ============================================
+# Operating system files
+# ============================================
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux / editor temporary files
+*~
+.directory
+
+
+# ============================================
+# Temporary / backup files
+# ============================================
+
 *.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+
+
+# ============================================
+# Logs
+# ============================================
+
 *.log
+
+
+# ============================================
+# Generated / temporary analysis files
+# ============================================
+
+cache/
+tmp/
+temp/
+
+
+# ============================================
+# IMPORTANT
+# ============================================
+
+# Sanitized evidence stored under:
+# evidence/command-outputs/
+#
+# is intentionally NOT ignored.
+#
+# Sanitized screenshots stored under:
+# evidence/screenshots/
+#
+# are intentionally NOT ignored.
+#
+# Final public reports stored under:
+# report/
+#
+# are intentionally NOT ignored.
+#
+# Always run the following before committing:
+#
+#   git status
+#   git diff --cached
+#
+# Never force-add ignored evidence without
+# manually verifying that it contains no
+# passwords, hashes, secrets, or challenge flags.
+# ============================================
