@@ -1,0 +1,18 @@
+[Sanitized Evidence] Network Discovery
+
+Target: 10.49.161.11
+Tool: RustScan
+
+Command:
+rustscan -a 10.49.161.11
+
+Observed open ports included:
+53, 80, 88, 135, 139, 389, 443, 445, 464, 593, 636, 3268, 3269, 3389, 9389,
+47001, 49664, 49665, 49666, 49667, 49669, 49673, 49674, 49675, 49678, 49681,
+49714, 49717, 49722, 49788
+
+Assessment:
+The combination of DNS, Kerberos, LDAP/LDAPS, SMB, Global Catalog, RDP, and AD Web
+Services strongly indicated that the target was an Active Directory Domain Controller.
+
+Sensitive material removed: No

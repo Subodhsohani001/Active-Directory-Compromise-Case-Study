@@ -1,0 +1,17 @@
+[Sanitized Evidence] Attack Chain Summary
+
+1. RustScan identified AD-related services on 10.49.161.11.
+2. enum4linux-ng, LDAP, and SMB RID enumeration exposed domain and user information.
+3. AS-REP roastable accounts were identified.
+4. CODY_ROY was Kerberoasted and its password was cracked offline.
+5. Credential reuse enabled authenticated access and BloodHound collection.
+6. AD object permissions enabled SPN modification against JERRI_LANCASTER.
+7. JERRI_LANCASTER was targeted with Kerberoasting and its password was cracked.
+8. A synchronization script exposed SANFORD_DAUGHERTY credentials in plaintext.
+9. Privileged access enabled directory credential extraction with secretsdump.
+10. Administrator authentication material was used with SMBExec to obtain an
+    Administrator shell and complete the domain-compromise objective.
+
+Publication note:
+This repository intentionally excludes raw hashes, plaintext passwords, BloodHound
+collection archives, full directory dumps, and final challenge flags.

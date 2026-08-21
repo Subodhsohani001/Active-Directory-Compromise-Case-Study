@@ -1,0 +1,18 @@
+[Sanitized Evidence] Pass-the-Hash and Domain Compromise
+
+Tool:
+Impacket SMBExec
+
+Command:
+impacket-smbexec administrator@10.49.161.11 -hashes [REDACTED_NTLM_HASH_PAIR]
+
+Result:
+The recovered Administrator authentication material was accepted and an administrative
+shell was obtained, demonstrating complete compromise of the lab Active Directory domain.
+
+Final proof:
+Administrator-level command execution / final lab objective obtained.
+
+Sensitive material removed:
+- Administrator LM/NTLM hash pair
+- Any final flag / token

